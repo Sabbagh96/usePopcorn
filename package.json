@@ -1,0 +1,49 @@
+{
+  "name": "usepopcorn",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.2",
+    "@testing-library/user-event": "^13.5.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-scripts": "5.0.1",
+    "web-vitals": "^2.1.4"
+  },
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test",
+    "eject": "react-scripts eject",
+    "linkedin:login": "node job-search/linkedin-agent.mjs login",
+    "linkedin:status": "node job-search/linkedin-agent.mjs status",
+    "linkedin:search": "node job-search/linkedin-agent.mjs search",
+    "linkedin:radar": "node job-search/job-radar.mjs",
+    "linkedin:radar:plan": "node job-search/job-radar.mjs --plan",
+    "linkedin:radar:test": "node job-search/job-radar.mjs --self-test",
+    "linkedin:review": "node job-search/linkedin-agent.mjs review"
+  },
+  "eslintConfig": {
+    "extends": [
+      "react-app",
+      "react-app/jest"
+    ]
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "playwright-core": "^1.61.1"
+  }
+}
