@@ -354,3 +354,96 @@ SPACING SYSTEM (px)
 FONT SIZE SYSTEM (px)
 10 / 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 44 /52 / 62 / 74 / 86 / 98
 */
+
+/* ******* Responsive (phones and small tablets) ******* */
+
+@media (max-width: 900px) {
+  body {
+    padding: 1.2rem;
+  }
+
+  .nav-bar {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+    height: auto;
+    padding: 1.6rem;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .logo h1 {
+    font-size: 2.2rem;
+  }
+
+  .search {
+    width: 100%;
+    font-size: 1.6rem;
+  }
+
+  .num-results {
+    justify-self: center;
+    font-size: 1.5rem;
+  }
+
+  .main {
+    flex-direction: column;
+    height: auto;
+    gap: 1.6rem;
+    margin-top: 1.6rem;
+  }
+
+  .box {
+    width: 100%;
+    max-width: 100%;
+    max-height: 65vh;
+  }
+
+  .list li {
+    padding: 1.2rem 1.6rem;
+    column-gap: 1.4rem;
+  }
+
+  .list h3 {
+    font-size: 1.6rem;
+  }
+
+  .list div {
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-delete {
+    right: 1.2rem;
+  }
+
+  .summary {
+    padding: 1.8rem 1.6rem 1.4rem;
+  }
+
+  .summary div {
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    font-size: 1.4rem;
+  }
+
+  .details header {
+    flex-direction: column;
+  }
+
+  .details img {
+    width: 100%;
+  }
+
+  .details section {
+    padding: 2rem 1.6rem;
+  }
+
+  .details-overview h2 {
+    font-size: 2rem;
+  }
+
+  .btn-back {
+    top: 1.2rem;
+    left: 1.2rem;
+  }
+}

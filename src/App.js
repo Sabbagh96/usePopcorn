@@ -55,10 +55,23 @@ const KEY = "fc17fba3";
 export default function App() {
   const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
-  const [watched, setWatched] = useState([]);
+  const [watched, setWatched] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("usePopcornWatched")) ?? [];
+    } catch {
+      return [];
+    }
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [selectedId, setSelectedId] = useState(null);
+
+  useEffect(
+    function () {
+      localStorage.setItem("usePopcornWatched", JSON.stringify(watched));
+    },
+    [watched],
+  );
 
   function handleSelectedMovie(id) {
     setSelectedId((selectedId) => (selectedId === id ? null : id));
@@ -84,7 +97,7 @@ export default function App() {
           setIsLoading(true);
           setErrorMsg("");
           const res = await fetch(
-            `http://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
+            `https://www.omdbapi.com/?apikey=${KEY}&s=${query}`,
             { signal: controller.signal },
           );
           if (!res.ok) {
@@ -227,7 +240,7 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
         setIsLoading(true);
 
         const res = await fetch(
-          `http://www.omdbapi.com/?apikey=${KEY}&i=${selectedId}`,
+          `https://www.omdbapi.com/?apikey=${KEY}&i=${selectedId}`,
         );
 
         const data = await res.json();
@@ -336,7 +349,7 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
               <em>{plot}</em>
             </p>
             <p>Starring {actors}</p>
-            <p>drected by {director}</p>
+            <p>Directed by {director}</p>
           </section>
         </>
       )}

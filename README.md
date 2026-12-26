@@ -4,6 +4,9 @@ A movie discovery and watchlist application built with **React**, featuring a re
 
 The project started as a React component-design exercise focused on building a reusable `StarRating` component. It has since evolved into a complete interactive movie application powered by the **OMDb API**, allowing users to search for movies, explore detailed movie information, rate movies, add them to a watched list, and manage their personal movie ratings.
 
+**Live:** https://mibrahim-movies.vercel.app
+
+
 ---
 
 ## 📸 Project Overview
@@ -38,6 +41,7 @@ Users can:
 - Add movies to a watched list
 - See watched movie statistics
 - Remove movies from the watched list
+- Your watched list is saved in the browser, so it survives a page reload
 - Close movie details using the Escape key
 
 ---
