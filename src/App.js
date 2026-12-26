@@ -52,6 +52,24 @@ const average = (arr) =>
   arr.reduce((acc, cur, i, arr) => acc + cur / arr.length, 0);
 
 const KEY = "fc17fba3";
+
+/* OMDb sends the literal string "N/A" for films without artwork, and a few of
+   the IMDb CDN links it hands back are dead. Anything that is not a real URL
+   goes to the local placeholder, and a URL that fails to load falls back to it
+   too, so a poster slot never shows a broken image icon. */
+const PLACEHOLDER_POSTER = "/poster-placeholder.svg";
+
+function posterSrc(poster) {
+  const url = typeof poster === "string" ? poster.trim() : "";
+  return /^https?:\/\//i.test(url) ? url : PLACEHOLDER_POSTER;
+}
+
+function handlePosterError(event) {
+  const img = event.currentTarget;
+  if (img.dataset.fallback === "true") return;
+  img.dataset.fallback = "true";
+  img.src = PLACEHOLDER_POSTER;
+}
 export default function App() {
   const [query, setQuery] = useState("");
   const [movies, setMovies] = useState([]);
@@ -204,7 +222,11 @@ function MovieList({ movies, onSelectMovie }) {
 function Movie({ movie, onSelectMovie }) {
   return (
     <li key={movie.imdbID} onClick={() => onSelectMovie(movie.imdbID)}>
-      <img src={movie.Poster} alt={`${movie.Title} poster`} />
+      <img
+        src={posterSrc(movie.Poster)}
+        onError={handlePosterError}
+        alt={`${movie.Title} poster`}
+      />
       <h3>{movie.Title}</h3>
       <div>
         <p>
@@ -310,7 +332,11 @@ function MovieDetails({ selectedId, onCloseMovie, onAddWatched, watched }) {
             <button onClick={onCloseMovie} className="btn-back">
               &larr;
             </button>
-            <img src={poster} alt={`Poster of ${movie} movie`} />
+            <img
+              src={posterSrc(poster)}
+              onError={handlePosterError}
+              alt={`Poster of ${movie} movie`}
+            />
 
             <div className="details-overview">
               <h2>{title}</h2>
@@ -439,7 +465,11 @@ function WatchedMoviesList({ watched, onDeleteMovie }) {
 function WatchedMovie({ movie, onDeleteMovie }) {
   return (
     <li key={movie.imdbID}>
-      <img src={movie.poster} alt={`${movie.title} poster`} />
+      <img
+        src={posterSrc(movie.poster)}
+        onError={handlePosterError}
+        alt={`${movie.title} poster`}
+      />
       <h3>{movie.title}</h3>
       <div>
         <p>

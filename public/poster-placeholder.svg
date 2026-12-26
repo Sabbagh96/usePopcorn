@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 450" role="img" aria-label="No poster available">
+  <rect width="300" height="450" fill="#2b3035"/>
+  <rect x="14" y="14" width="272" height="422" rx="10" fill="none" stroke="#4b5563" stroke-dasharray="8 8"/>
+  <g fill="none" stroke="#7950f2" stroke-width="6" stroke-linecap="round">
+    <rect x="112" y="176" width="76" height="58" rx="8"/>
+    <path d="M112 196h76M112 214h76M132 176v58M168 176v58"/>
+  </g>
+  <text x="150" y="286" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="19" fill="#adb5bd">No poster</text>
+  <text x="150" y="312" text-anchor="middle" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif" font-size="14" fill="#6b7280">available</text>
+</svg>
